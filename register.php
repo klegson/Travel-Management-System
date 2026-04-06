@@ -4,6 +4,7 @@ include 'db.php';
 $message = "";
 $messageColor = "green";
 
+// 1. Fetch SDOs
 $sdo_query = "SELECT SDOName, sdsname FROM tbl_sdos WHERE Type != 'Region' ORDER BY SDOName ASC";
 $sdo_result = $conn->query($sdo_query);
 $divisions_data = [];
@@ -13,12 +14,33 @@ if ($sdo_result && $sdo_result->num_rows > 0) {
     }
 }
 
+// 2. Fetch School
 $school_query = "SELECT beis_school_id, School_name, Division FROM list_of_schools ORDER BY School_name ASC";
 $school_result = $conn->query($school_query);
 $schools_list = [];
 if ($school_result && $school_result->num_rows > 0) {
     while($row = $school_result->fetch_assoc()) {
         $schools_list[] = $row;
+    }
+}
+
+// 3. Fetch Department
+$dept_query = "SELECT officeName, section_unit FROM departments ORDER BY officeName ASC, section_unit ASC";
+$dept_result = $conn->query($dept_query);
+$departments_list = [];
+if ($dept_result && $dept_result->num_rows > 0) {
+    while($row = $dept_result->fetch_assoc()) {
+        $departments_list[] = $row;
+    }
+}
+
+// 4. Fetch Position
+$pos_query = "SELECT positionTitle FROM position ORDER BY positionTitle ASC";
+$pos_result = $conn->query($pos_query);
+$positions_list = [];
+if ($pos_result && $pos_result->num_rows > 0) {
+    while($row = $pos_result->fetch_assoc()) {
+        $positions_list[] = $row;
     }
 }
 
@@ -55,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $stmt2->bind_param("iss", $employeeId, $email, $passHash);
             $stmt2->execute();
 
-            if ($level === 'School') {
+            if ($level === 'Schools') {
                 $deptValue = $school;
             } elseif ($level === 'Region') {
                 $deptValue = $regDept;
@@ -161,6 +183,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <h3 class="section-title">Personal Information</h3>
                 <div class="row g-3">
+                    <div class="col-md-12">
+                        <label>Employee ID *</label>
+                        <input type="text" name="employee_id" class="form-control" required>
+                    </div>
                     <div class="col-md-6">
                         <label>Last Name *</label>
                         <input type="text" name="last_name" class="form-control" required>
@@ -232,27 +258,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         <label>Regional Office</label>
                         <input type="text" name="regional_office" value="Region V - Bicol" class="form-control" readonly>
                     </div>
+
                     <div class="col-md-6" id="regionalDeptBox" style="display: none;">
                         <label>Department *</label>
-                        <input type="text" name="reg_department" id="regDeptInput" class="form-control">
+                        <select name="reg_department" id="regDeptInput" class="form-select">
+                            <option value="">Select Department</option>
+                            <?php foreach ($departments_list as $dept): 
+                                $label = $dept['officeName'] . ($dept['section_unit'] ? " - " . $dept['section_unit'] : "");
+                            ?>
+                                <option value="<?php echo htmlspecialchars($label); ?>"><?php echo htmlspecialchars($label); ?></option>
+                            <?php endforeach; ?>
+                        </select>
                     </div>
 
                     <div class="col-md-6" id="positionBox" style="display: none;">
                         <label>Position *</label>
                         <select name="position" id="positionInput" class="form-select">
                             <option value="">Select Position</option>
-                            <option value="Administrative Officer II">Administrative Officer II</option>
-                            <option value="Teacher I">Teacher I</option>
-                            <option value="Teacher II">Teacher II</option>
-                            <option value="Master Teacher">Master Teacher</option>
-                            <option value="Principal">Principal</option>
-                            <option value="Regional Director">Regional Director</option>
-                            <option value="Division Superintendent">Division Superintendent</option>
+                            <?php foreach ($positions_list as $p): ?>
+                                <option value="<?php echo htmlspecialchars($p['positionTitle']); ?>"><?php echo htmlspecialchars($p['positionTitle']); ?></option>
+                            <?php endforeach; ?>
                         </select>
                     </div>
                 </div>
+                
+                <h3 class="section-title">Digital Signature</h3>
+                <div class="d-flex mb-3">
+                    <div class="sig-wrapper">
+                        <canvas id="signature-pad"></canvas>
+                    </div>
+                    <button type="button" id="clear-btn"><span>CLEAR</span></button>
+                </div>
 
-                <h3 class="section-title"></h3>
                 <div class="form-check mb-4" style="font-size: 11px;">
                     <input class="form-check-input" type="checkbox" id="terms" required>
                     <label class="form-check-label" for="terms">
@@ -275,7 +312,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 </div>
 
 <script>
-    // --- UPDATED SCHOOL DATA ARRAY ---
     const allSchoolsData = [
         <?php foreach ($schools_list as $sch): ?>
             { 
@@ -295,14 +331,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         const selectedOption = divSelect.options[divSelect.selectedIndex];
         const selectedDiv = divSelect.value;
         
-        // 1. Update SDS Name
         sdsInput.value = selectedOption ? (selectedOption.getAttribute('data-sds') || "") : "";
-
-        // 2. Clear school dropdown and BEIS ID
         schoolSelect.innerHTML = ""; 
         beisInput.value = "";
 
-        // 3. Populate based on Division
         if (selectedDiv !== "") {
             const defaultOpt = document.createElement('option');
             defaultOpt.value = "";
@@ -310,22 +342,13 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             schoolSelect.appendChild(defaultOpt);
 
             const filtered = allSchoolsData.filter(sch => sch.division === selectedDiv);
-            
-            if (filtered.length > 0) {
-                filtered.forEach(sch => {
-                    const opt = document.createElement('option');
-                    opt.value = sch.name;
-                    opt.textContent = sch.name;
-                    // Store the BEIS ID inside a data attribute
-                    opt.setAttribute('data-beis', sch.beis);
-                    schoolSelect.appendChild(opt);
-                });
-            } else {
+            filtered.forEach(sch => {
                 const opt = document.createElement('option');
-                opt.value = "";
-                opt.textContent = "No schools found";
+                opt.value = sch.name;
+                opt.textContent = sch.name;
+                opt.setAttribute('data-beis', sch.beis);
                 schoolSelect.appendChild(opt);
-            }
+            });
         } else {
             const opt = document.createElement('option');
             opt.value = "";
@@ -334,17 +357,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     }
 
-    // Function to display the BEIS ID in the text field when a school is selected
     function displayBeisId() {
         const schoolSelect = document.getElementById('schoolInput');
         const beisInput = document.getElementById('beisInput');
         const selectedOption = schoolSelect.options[schoolSelect.selectedIndex];
-        
-        if (selectedOption && selectedOption.getAttribute('data-beis')) {
-            beisInput.value = selectedOption.getAttribute('data-beis');
-        } else {
-            beisInput.value = "";
-        }
+        beisInput.value = (selectedOption && selectedOption.getAttribute('data-beis')) ? selectedOption.getAttribute('data-beis') : "";
     }
 
     function updateProfessionalInputs() {
@@ -387,7 +404,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         icon.classList.toggle('fa-eye-slash');
     }
 
-    // --- SIGNATURE PAD LOGIC ---
     var canvas = document.getElementById("signature-pad");
     var signaturePad = new SignaturePad(canvas, { backgroundColor: 'rgb(255, 255, 255)' });
 

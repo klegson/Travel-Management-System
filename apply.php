@@ -52,7 +52,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
     if ($i_stmt->execute()) {
         $lastRequestID = $conn->insert_id;
         $is_success = true; 
-        $app_no = "TR-" . str_pad($lastRequestID, 4, "0", STR_PAD_LEFT);
+        $app_no = "PM-ADP-" . str_pad($lastRequestID, 4, "0", STR_PAD_LEFT);
 
         if (!empty($_FILES)) {
             $uploadDir = "uploads/"; 

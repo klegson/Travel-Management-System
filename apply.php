@@ -3,29 +3,23 @@ ob_start();
 session_start();
 include 'db.php';
 
-// --- NEW: Fetch Country List Logic ---
 if (!isset($_SESSION['countries'])) {
-    $apiUrl = "https://restcountries.com/v3.1/all?fields=name";
-    $ch = curl_init();
-    curl_setopt($ch, CURLOPT_URL, $apiUrl);
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    curl_setopt($ch, CURLOPT_TIMEOUT, 5);
-    $response = curl_exec($ch);
-    curl_close($ch);
+    $countryList = [];
+    $sql_countries = "SELECT name FROM countries ORDER BY name ASC";
+    $result_countries = $conn->query($sql_countries);
 
-    if ($response) {
-        $data = json_decode($response, true);
-        $countryList = array_map(fn($c) => $c['name']['common'], $data);
-        sort($countryList);
+    if ($result_countries && $result_countries->num_rows > 0) {
+        while($row = $result_countries->fetch_assoc()) {
+            $countryList[] = $row['name'];
+        }
         $_SESSION['countries'] = $countryList;
     } else {
-        $_SESSION['countries'] = ["Philippines", "Singapore", "Japan", "USA"]; // Fallback
+        $_SESSION['countries'] = ["Philippines", "Singapore", "Japan", "USA"]; 
     }
 }
 $countries = $_SESSION['countries'];
-// -------------------------------------
 
-// 1. Fetch User and Employee Data
+
 $email = $_SESSION['email'] ?? ''; 
 $sql = "SELECT e.EmployeeID, e.FirstName, e.LastName, e.MiddleName 
         FROM Users u
@@ -57,6 +51,7 @@ $check_stmt->store_result();
 $has_active_travel = ($check_stmt->num_rows > 0);
 $check_stmt->close();
 
+// 4. Handle Form Submission
 if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
     $destination = $_POST['destination'];
     $purpose = $_POST['purpose'];
@@ -89,7 +84,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
                     $targetPath = $uploadDir . $fileName;
 
                     if (move_uploaded_file($fileData['tmp_name'], $targetPath)) {
-                        $file_sql = "INSERT INTO Files (EmployeeID, FileName, FilePath, FileType) VALUES ( ?, ?, ?, ?)";
+                        $file_sql = "INSERT INTO Files (EmployeeID, FileName, FilePath, FileType) VALUES (?, ?, ?, ?)";
                         $f_stmt = $conn->prepare($file_sql);
                         $f_stmt->bind_param("isss", $empID, $originalName, $targetPath, $fileType);
                         $f_stmt->execute();
@@ -178,13 +173,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         }
 
         @media (max-width: 600px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .full-col {
-                grid-column: span 1;
-            }
+            .form-row { grid-template-columns: 1fr; }
+            .full-col { grid-column: span 1; }
         }
 
         .form-group {
@@ -230,9 +220,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
             transition: 0.2s;
         }
 
-        .attachment-item:hover {
-            background: #fafafa;
-        }
+        .attachment-item:hover { background: #fafafa; }
 
         .status-box {
             width: 40px;
@@ -271,9 +259,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
             font-size: 0.85rem;
         }
 
-        .btn-upload:hover {
-            background: var(--dark-red);
-        }
+        .btn-upload:hover { background: var(--dark-red); }
 
         .btn-submit {
             background: var(--primary-red);
@@ -307,10 +293,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         /* MODAL & FULLSCREEN PREVIEW */
         .modal-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0, 0, 0, 0.85);
             display: none;
             z-index: 2000;
@@ -319,12 +302,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         }
 
         .modal-content.modal-preview {
-            width: 85vw;
-            height: 85vh;
-            max-width: none;
-            padding: 0;
-            overflow: hidden;
-            background: #333;
+            width: 85vw; height: 85vh;
+            max-width: none; padding: 0;
+            overflow: hidden; background: #333;
         }
 
         .success-modal-content {
@@ -340,123 +320,58 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         .success-icon-circle {
             background: #00c851;
             color: white;
-            width: 70px;
-            height: 70px;
+            width: 70px; height: 70px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-            margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 20px;
         }
 
-        .success-title {
-            color: var(--primary-red);
-            font-weight: 800;
-            margin-bottom: 5px;
-            font-size: 1.6rem;
-        }
-
-        .success-subtitle {
-            color: #555;
-            margin-bottom: 25px;
-            font-size: 0.95rem;
-        }
+        .success-title { color: var(--primary-red); font-weight: 800; margin-bottom: 5px; font-size: 1.6rem; }
+        .success-subtitle { color: #555; margin-bottom: 25px; font-size: 0.95rem; }
 
         .details-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-bottom: 30px;
-            border: 1px solid #ccc;
+            width: 100%; border-collapse: collapse;
+            margin-bottom: 30px; border: 1px solid #ccc;
         }
 
         .details-table th {
-            background: #fff;
-            padding: 12px;
-            border: 1px solid #ccc;
-            font-weight: 800;
-            font-size: 0.9rem;
-            letter-spacing: 0.5px;
+            background: #fff; padding: 12px; border: 1px solid #ccc;
+            font-weight: 800; font-size: 0.9rem; letter-spacing: 0.5px;
         }
 
         .details-table td {
-            padding: 12px;
-            border: 1px solid #ccc;
-            text-align: left;
-            font-size: 0.9rem;
-            font-weight: 600;
+            padding: 12px; border: 1px solid #ccc;
+            text-align: left; font-size: 0.9rem; font-weight: 600;
             text-transform: uppercase;
         }
 
-        .label-cell {
-            width: 35%;
-            color: #000;
-            font-weight: 700;
-        }
+        .label-cell { width: 35%; color: #000; font-weight: 700; }
+        .status-cell { color: #d32f2f; font-weight: 800; }
 
-        .status-cell {
-            color: #d32f2f;
-            font-weight: 800;
-        }
-
-        .modal-footer-btns {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-        }
+        .modal-footer-btns { display: flex; gap: 15px; justify-content: center; }
 
         .btn-outline {
-            background: transparent;
-            color: var(--primary-red);
+            background: transparent; color: var(--primary-red);
             border: 2px solid var(--primary-red);
-            padding: 12px 25px;
-            border-radius: 6px;
-            font-weight: 700;
-            text-decoration: none;
-            transition: 0.3s;
+            padding: 12px 25px; border-radius: 6px;
+            font-weight: 700; text-decoration: none; transition: 0.3s;
         }
 
-        .btn-outline:hover {
-            background: var(--primary-red);
-            color: white;
-        }
-
-        .btn-gray {
-            color: #666;
-            border-color: #ccc;
-        }
-
-        .btn-gray:hover {
-            background: #666;
-            border-color: #666;
-        }
+        .btn-outline:hover { background: var(--primary-red); color: white; }
+        .btn-gray { color: #666; border-color: #ccc; }
+        .btn-gray:hover { background: #666; border-color: #666; }
 
         .close-modal {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: #aaa;
-            z-index: 2001;
+            position: absolute; top: 15px; right: 20px;
+            font-size: 1.5rem; cursor: pointer; color: #aaa; z-index: 2001;
         }
 
-        #pdfFrame {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
+        #pdfFrame { width: 100%; height: 100%; border: none; }
 
         .alert-warning {
-            background: #fff3cd;
-            color: #856404;
-            padding: 15px;
-            margin: 20px;
-            border-radius: 8px;
-            border: 1px solid #ffeeba;
-            display: flex;
-            gap: 12px;
-            align-items: center;
+            background: #fff3cd; color: #856404;
+            padding: 15px; margin: 20px; border-radius: 8px;
+            border: 1px solid #ffeeba; display: flex; gap: 12px; align-items: center;
         }
     </style>
 </head>
@@ -464,12 +379,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
     <div class="container">
         <div class="custom-card">
             <div class="form-header">Travel Authority Request Form</div>
+            
             <?php if ($has_active_travel): ?>
             <div class="alert-warning">
                 <i class="fa-solid fa-circle-exclamation"></i>
                 <div><strong>Submission Locked:</strong> You currently have an active or pending travel request.</div>
             </div>
             <?php endif; ?>
+
             <form method="POST" enctype="multipart/form-data">
                 <div class="section-title"><i class="fa-solid fa-plane-departure me-2"></i> Travel Details</div>
                 <div class="form-body">
@@ -477,8 +394,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
                         <div class="form-group">
                             <label>TRAVEL DATE RANGE</label>
                             <input type="text" name="travel_range" id="travelRange" class="input-control"
-                                placeholder="Select Inclusive Dates" required <?php echo $has_active_travel ? 'disabled'
-                                : '' ; ?>>
+                                placeholder="Select Inclusive Dates" required <?php echo $has_active_travel ? 'disabled' : '' ; ?>>
                         </div>
                         <div class="form-group">
                             <label>DESTINATION</label>
@@ -498,47 +414,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
                             required <?php echo $has_active_travel ? 'disabled' : '' ; ?>></textarea>
                     </div>
                 </div>
+
                 <div class="section-title"><i class="fa-solid fa-paperclip me-2"></i> Required Attachments (PDF)</div>
                 <div class="attachment-list">
                     <?php
-                $docs = ["Written Manifestation", "Certification of No Pending Case", "Draft Special Order", "Approved Form No. 6", "Clearance", "Letter of Intent"];
-                foreach ($docs as $doc): 
-                    $safeId = "file_" . md5($doc); 
-                    $inputName = "file_" . str_replace(' ', '_', $doc);
-                ?>
+                    $docs = ["Written Manifestation", "Certification of No Pending Case", "Draft Special Order", "Approved Form No. 6", "Clearance", "Letter of Intent"];
+                    foreach ($docs as $doc): 
+                        $safeId = "file_" . md5($doc); 
+                        $inputName = "file_" . str_replace(' ', '_', $doc);
+                    ?>
                     <div class="attachment-item">
                         <div style="display: flex; align-items: center;">
                             <div class="status-box" id="status_<?php echo $safeId; ?>">
                                 <i class="fa-solid fa-file-pdf"></i>
                             </div>
                             <div>
-                                <p style="margin: 0; font-weight: 600; font-size: 0.9rem;">
-                                    <?php echo $doc; ?>
-                                </p>
-                                <span id="label_<?php echo $safeId; ?>"
-                                    style="font-size: 0.75rem; color: var(--text-muted);">No file selected</span>
+                                <p style="margin: 0; font-weight: 600; font-size: 0.9rem;"><?php echo $doc; ?></p>
+                                <span id="label_<?php echo $safeId; ?>" style="font-size: 0.75rem; color: var(--text-muted);">No file selected</span>
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 10px;">
-                            <button type="button" id="view_<?php echo $safeId; ?>" class="btn btn-view"
-                                style="display:none" onclick="previewPDF('<?php echo $safeId; ?>')">VIEW</button>
-                            <i id="cancel_<?php echo $safeId; ?>" class="fa-solid fa-circle-xmark"
-                                style="color:#dc3545; cursor:pointer; font-size:1.2rem; display:none;"
-                                onclick="cancelUpload('<?php echo $safeId; ?>')"></i>
-
-                            <input type="file" name="<?php echo $inputName; ?>" accept="application/pdf"
-                                style="display:none" id="<?php echo $safeId; ?>"
-                                onchange="updateFileStatus('<?php echo $safeId; ?>')">
-
-                            <button type="button" class="btn btn-upload" id="btn_up_<?php echo $safeId; ?>"
-                                onclick="document.getElementById('<?php echo $safeId; ?>').click()" <?php echo
-                                $has_active_travel ? 'disabled' : '' ; ?>>
+                            <button type="button" id="view_<?php echo $safeId; ?>" class="btn btn-view" style="display:none" onclick="previewPDF('<?php echo $safeId; ?>')">VIEW</button>
+                            <i id="cancel_<?php echo $safeId; ?>" class="fa-solid fa-circle-xmark" style="color:#dc3545; cursor:pointer; font-size:1.2rem; display:none;" onclick="cancelUpload('<?php echo $safeId; ?>')"></i>
+                            <input type="file" name="<?php echo $inputName; ?>" accept="application/pdf" style="display:none" id="<?php echo $safeId; ?>" onchange="updateFileStatus('<?php echo $safeId; ?>')">
+                            <button type="button" class="btn btn-upload" id="btn_up_<?php echo $safeId; ?>" onclick="document.getElementById('<?php echo $safeId; ?>').click()" <?php echo $has_active_travel ? 'disabled' : '' ; ?>>
                                 <i class="fa-solid fa-upload"></i> Upload
                             </button>
                         </div>
                     </div>
                     <?php endforeach; ?>
                 </div>
+
                 <div style="padding: 30px;">
                     <button type="submit" class="btn btn-submit" <?php echo $has_active_travel ? 'disabled' : '' ; ?>>
                         Submit Travel Application
@@ -547,47 +453,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
             </form>
         </div>
     </div>
+
     <?php if ($is_success): ?>
     <div class="modal-overlay" style="display: flex;">
         <div class="success-modal-content">
-            <div class="success-icon-circle">
-                <i class="fa-solid fa-check"></i>
-            </div>
+            <div class="success-icon-circle"><i class="fa-solid fa-check"></i></div>
             <h2 class="success-title">Request Submitted Successfully!</h2>
             <p class="success-subtitle">Please keep track of the following information for your reference.</p>
-
             <table class="details-table">
-                <thead>
-                    <tr>
-                        <th colspan="2">TRAVEL AUTHORITY REQUEST DETAILS</th>
-                    </tr>
-                </thead>
+                <thead><tr><th colspan="2">TRAVEL AUTHORITY REQUEST DETAILS</th></tr></thead>
                 <tbody>
-                    <tr>
-                        <td class="label-cell">APPLICATION NO:</td>
-                        <td>
-                            <?php echo $app_no; ?>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">SUBMISSION DATE:</td>
-                        <td>
-                            <?php echo date('m/d/Y'); ?>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">STATUS:</td>
-                        <td class="status-cell">PENDING</td>
-                    </tr>
-                    <tr>
-                        <td class="label-cell">SUMMARY:</td>
-                        <td>
-                            <?php echo htmlspecialchars($purpose_summary); ?>
-                        </td>
-                    </tr>
+                    <tr><td class="label-cell">APPLICATION NO:</td><td><?php echo $app_no; ?></td></tr>
+                    <tr><td class="label-cell">SUBMISSION DATE:</td><td><?php echo date('m/d/Y'); ?></td></tr>
+                    <tr><td class="label-cell">STATUS:</td><td class="status-cell">PENDING</td></tr>
+                    <tr><td class="label-cell">SUMMARY:</td><td><?php echo htmlspecialchars($purpose_summary); ?></td></tr>
                 </tbody>
             </table>
-
             <div class="modal-footer-btns">
                 <a href="dashboard.php" class="btn-outline">Back to Dashboard</a>
                 <a href="view_request.php" class="btn-outline btn-gray">View</a>
@@ -624,11 +505,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         function updateFileStatus(fileId) {
             const input = document.getElementById(fileId);
             if (input.files && input.files[0]) {
-                document.getElementById('status_' + fileId).classList.add('uploaded');
-                document.getElementById('status_' + fileId).innerHTML = '<i class="fa-solid fa-check"></i>';
-                document.getElementById('label_' + fileId).innerText = input.files[0].name.substring(0, 25) + "...";
-                document.getElementById('label_' + fileId).style.color = "var(--success-green)";
-                document.getElementById('label_' + fileId).style.fontWeight = "bold";
+                const statusBox = document.getElementById('status_' + fileId);
+                const label = document.getElementById('label_' + fileId);
+                statusBox.classList.add('uploaded');
+                statusBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+                label.innerText = input.files[0].name.substring(0, 25) + "...";
+                label.style.color = "var(--success-green)";
+                label.style.fontWeight = "bold";
 
                 document.getElementById('view_' + fileId).style.display = 'block';
                 document.getElementById('cancel_' + fileId).style.display = 'block';
@@ -638,11 +521,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
 
         function cancelUpload(fileId) {
             document.getElementById(fileId).value = "";
-            document.getElementById('status_' + fileId).classList.remove('uploaded');
-            document.getElementById('status_' + fileId).innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
-            document.getElementById('label_' + fileId).innerText = "No file selected";
-            document.getElementById('label_' + fileId).style.color = "var(--text-muted)";
-            document.getElementById('label_' + fileId).style.fontWeight = "normal";
+            const statusBox = document.getElementById('status_' + fileId);
+            const label = document.getElementById('label_' + fileId);
+            statusBox.classList.remove('uploaded');
+            statusBox.innerHTML = '<i class="fa-solid fa-file-pdf"></i>';
+            label.innerText = "No file selected";
+            label.style.color = "var(--text-muted)";
+            label.style.fontWeight = "normal";
 
             document.getElementById('view_' + fileId).style.display = 'none';
             document.getElementById('cancel_' + fileId).style.display = 'none';
@@ -650,7 +535,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
         }
     </script>
 
-    <?php 
+<?php 
 $page_content = ob_get_clean(); 
 include 'nav.php'; 
 ?>

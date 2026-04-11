@@ -1,7 +1,6 @@
 <?php
 $email = $_SESSION['email'];
 
-// Joining Users to Employee to get personal details
 $sql = "SELECT e.FirstName, e.LastName, e.MiddleName, p.PositionName, d.DepartmentName, u.EmployeeID
         FROM Users u
         JOIN Employee e ON u.EmployeeID = e.EmployeeID
@@ -17,7 +16,6 @@ $stmt->fetch();
 $stmt->close();
 
 
-// Formatting name for sidebar/header
 $fullName = ucwords(strtolower(trim($fname . " " . $lname)));
 $words = explode(" ", $fullName);
 $initials = "";
@@ -47,7 +45,6 @@ $initials = substr($initials, 0, 2);
             display: flex;
         }
 
-        /* --- FIXED SIDEBAR --- */
         .sidebar {
             width: var(--sidebar-width);
             height: 100vh;
@@ -55,12 +52,12 @@ $initials = substr($initials, 0, 2);
             position: fixed;
             top: 0;
             left: 0;
-            z-index: 1100; /* Higher than topbar to allow logo overlap */
+            z-index: 1100; 
             display: flex;
             flex-direction: column;
         }
 
-        /* Red block at the very top of sidebar to match topbar */
+    
         .sidebar-top-fill {
             height: var(--topbar-height);
             background: var(--deped-red);
@@ -68,7 +65,7 @@ $initials = substr($initials, 0, 2);
         }
 
         .sidebar-header {
-            margin-top: -50px; /* Pulls logo up to overlap the red bar */
+            margin-top: -50px;
             text-align: center;
             padding: 0 15px 20px 15px;
         }
@@ -92,7 +89,6 @@ $initials = substr($initials, 0, 2);
             object-fit: contain;
         }
 
-        /* Name section with red lines [Ref: image_ce2b9f.png, image_cda7a0.png] */
         .name-container {
             margin: 10px 0;
         }
@@ -111,7 +107,6 @@ $initials = substr($initials, 0, 2);
             font-size: 1.1rem;
         }
 
-        /* --- MENU NAVIGATION --- */
         .menu {
             margin-top: 20px;
         }
@@ -140,12 +135,11 @@ $initials = substr($initials, 0, 2);
             border-left: 5px solid var(--deped-red);
         }
 
-        /* --- FIXED TOP BAR --- */
         .top-bar {
             position: fixed;
             top: 0;
             right: 0;
-            left: 0; /* Starts from left to go behind sidebar */
+            left: 0;
             height: var(--topbar-height);
             background: var(--deped-red);
             display: flex;
@@ -177,7 +171,6 @@ $initials = substr($initials, 0, 2);
             font-size: 0.85rem;
         }
 
-        /* --- CONTENT AREA --- */
         .main-content {
             margin-left: var(--sidebar-width);
             margin-top: var(--topbar-height);
@@ -185,7 +178,6 @@ $initials = substr($initials, 0, 2);
             width: calc(100% - var(--sidebar-width));
             box-sizing: border-box;
         }
-        /* --- DROPDOWN STYLES --- */
 .user-profile-wrapper {
     position: relative;
     cursor: pointer;
@@ -199,13 +191,13 @@ $initials = substr($initials, 0, 2);
     min-width: 200px;
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-    display: none; /* Hidden by default */
+    display: none; 
     flex-direction: column;
     overflow: hidden;
     z-index: 2000;
 }
 
-/* Arrow pointer */
+
 .dropdown-menu::before {
     content: '';
     position: absolute;
@@ -231,12 +223,11 @@ $initials = substr($initials, 0, 2);
 
 .dropdown-item:last-child {
     border-bottom: none;
-    color: #dc2626; /* Red for Logout */
+    color: #dc2626; 
 }
 
-/* Remove the :hover block and use this instead */
 .dropdown-menu.show {
-    display: flex; /* This class will be toggled by JS */
+    display: flex;
     animation: fadeIn 0.2s ease-out;
 }
 

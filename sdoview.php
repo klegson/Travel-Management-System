@@ -2,12 +2,9 @@
 ob_start(); 
 session_start();
 include 'db.php';
-
-// Get user ID and current application ID
 $empID = $_SESSION['user_id'] ?? 0; 
 $requestID = $_GET['id'] ?? 0; 
 
-// --- AUTO-PROGRESS LOGIC ---
 if ($requestID > 0) {
     $checkSql = "SELECT Status FROM travelrequest WHERE RequestID = ? LIMIT 1";
     $cStmt = $conn->prepare($checkSql);
@@ -164,7 +161,7 @@ $inclusiveDates = ($startDate && $endDate) ? "$startDate — $endDate" : "N/A";
         <h3>Personal Information</h3>
         <div class="info-grid">
             <span class="info-label">Application No:</span> 
-            <span class="info-value">PM-ADP <?php echo htmlspecialchars($requestID)?></span>
+            <span class="info-value">TR-ADP <?php echo htmlspecialchars($requestID)?></span>
             
             <span class="info-label">Applicant Name:</span> 
             <span class="info-value"><?php echo htmlspecialchars($fullName); ?></span>
@@ -307,8 +304,6 @@ $inclusiveDates = ($startDate && $endDate) ? "$startDate — $endDate" : "N/A";
             alert("An error occurred while updating status.");
         });
     }
-
-    // Close modal when clicking outside of it
     window.onclick = function(event) {
         const modal = document.getElementById('statusModal');
         if (event.target == modal) {

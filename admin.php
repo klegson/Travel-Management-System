@@ -3,7 +3,6 @@ ob_start();
 session_start();
 include 'db.php'; 
 
-// Security Check
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     header("Location: login.php"); 
     exit();
@@ -40,14 +39,13 @@ $totalApproved = ($resApp) ? $resApp->fetch_row()[0] : 0;
     .admin-card {
         flex: 1;
         background: white;
-        border: 1px solid #dcdcdc; /* Lighter border per image */
+        border: 1px solid #dcdcdc;
         padding: 30px 10px;
-        border-radius: 4px; /* Slightly more square corners */
+        border-radius: 4px;
         text-align: center;
-        /* Simple shadow or no shadow depending on your exact UI preference */
     }
     .admin-card h3 {
-        color: #800000; /* Deep maroon color */
+        color: #800000; 
         font-size: 0.9rem;
         margin: 0 0 20px 0;
         font-weight: 600;

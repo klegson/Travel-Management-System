@@ -9,8 +9,6 @@ if (!isset($_GET['id'])) {
 }
 
 $requestID = $_GET['id'];
-
-// Fetch Travel Details + Employee Details + User Email
 $sql = "SELECT 
             tr.*, 
             e.FirstName, e.LastName, e.MiddleName, e.BirthDate,
@@ -30,18 +28,13 @@ if (!$data) {
     echo "Request not found.";
     exit();
 }
-
-// Calculate Age from BirthDate
 $birthDate = new DateTime($data['BirthDate']);
 $today = new DateTime();
 $age = $today->diff($birthDate)->y;
 
 $fullName = trim($data['FirstName'] . " " . ($data['MiddleName'] ? $data['MiddleName'] . " " : "") . $data['LastName']);
 
-// Fetch associated files
 $file_sql = "SELECT FileName, FilePath FROM Files WHERE EmployeeID = ? AND (FileName LIKE '%.pdf%' OR 1=1)"; 
-// Note: In a production environment, you'd ideally link Files to TravelRequestID directly. 
-// For now, we fetch files uploaded by this employee.
 $file_stmt = $conn->prepare("SELECT FileName, FilePath FROM Files WHERE EmployeeID = ? ORDER BY FileID DESC LIMIT 6");
 $file_stmt->bind_param("i", $data['EmployeeID']);
 $file_stmt->execute();
@@ -63,7 +56,7 @@ $files_result = $file_stmt->get_result();
 
 <div class="view-container">
     <div class="detail-header">
-        <h2>Travel Request: TR-<?php echo str_pad($data['RequestID'], 4, "0", STR_PAD_LEFT); ?></h2>
+        <h2>Travel Request: TR-ADP-<?php echo str_pad($data['RequestID'], 0, "0", STR_PAD_LEFT); ?></h2>
     </div>
 
     <h3 style="font-size: 1rem; border-left: 4px solid #8b0000; padding-left: 10px; margin-bottom: 15px;">Personal Information</h3>

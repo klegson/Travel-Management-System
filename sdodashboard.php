@@ -3,15 +3,11 @@ ob_start();
 session_start();
 include 'db.php';
 
-// Role-based access control
 if (!isset($_SESSION['role']) || $_SESSION['role'] !== 'sdo') {
     header("Location: login.php"); 
     exit();
 }
 
-/**
- * 1. Fetch Counts for Statistics
- */
 $statsQuery = "SELECT 
     COUNT(CASE WHEN Status = 'Pending' THEN 1 END) as pending_count,
     COUNT(CASE WHEN Status = 'Endorsed' THEN 1 END) as endorsed_count,
@@ -20,10 +16,6 @@ $statsQuery = "SELECT
 $statsResult = $conn->query($statsQuery);
 $stats = $statsResult->fetch_assoc();
 
-/**
- * 2. Application List 
- * UPDATED: Changed DESC to ASC to show ID 1, 2, 3... in order.
- */
 $listQuery = "SELECT 
                 tr.RequestID, 
                 tr.Requestdate, 
@@ -90,7 +82,7 @@ $listResult = $conn->query($listQuery);
                 $daysPending = $interval->format('%a');
             ?>
             <tr style="border-bottom: 1px solid #eee;">
-                <td style="padding: 12px;">PM-ADP <?php echo str_pad($row['RequestID'], 2, '0', STR_PAD_LEFT); ?></td>
+                <td style="padding: 12px;">TR-ADP <?php echo str_pad($row['RequestID'], 2, '0', STR_PAD_LEFT); ?></td>
                 <td style="padding: 12px; font-weight: 600;"><?php echo htmlspecialchars($row['FullName'] ?? 'Unknown Employee'); ?></td>
                 <td style="padding: 12px;"><?php echo htmlspecialchars($row['Destination']); ?></td>
                 <td style="padding: 12px;"><?php echo date('m/d/Y', strtotime($row['startdate'])); ?></td>

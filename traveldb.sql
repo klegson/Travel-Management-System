@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Apr 05, 2026 at 01:42 PM
+-- Generation Time: Apr 11, 2026 at 01:48 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -20,6 +20,216 @@ SET time_zone = "+00:00";
 --
 -- Database: `traveldb`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `countries`
+--
+
+CREATE TABLE `countries` (
+  `name` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `countries`
+--
+
+INSERT INTO `countries` (`name`) VALUES
+('Afghanistan'),
+('Albania'),
+('Algeria'),
+('Andorra'),
+('Angola'),
+('Antigua and Barbuda'),
+('Argentina'),
+('Armenia'),
+('Australia'),
+('Austria'),
+('Azerbaijan'),
+('Bahamas'),
+('Bahrain'),
+('Bangladesh'),
+('Barbados'),
+('Belarus'),
+('Belgium'),
+('Belize'),
+('Benin'),
+('Bhutan'),
+('Bolivia (Plurinational State of)'),
+('Bosnia and Herzegovina'),
+('Botswana'),
+('Brazil'),
+('Brunei Darussalam'),
+('Bulgaria'),
+('Burkina Faso'),
+('Burundi'),
+('Cabo Verde'),
+('Cambodia'),
+('Cameroon'),
+('Canada'),
+('Central African Republic'),
+('Chad'),
+('Chile'),
+('China'),
+('Colombia'),
+('Comoros'),
+('Congo'),
+('Cook Islands'),
+('Costa Rica'),
+('Côte d\'Ivoire'),
+('Croatia'),
+('Cuba'),
+('Cyprus'),
+('Czechia'),
+('Democratic People\'s Republic of Korea'),
+('Democratic Republic of the Congo'),
+('Denmark'),
+('Djibouti'),
+('Dominica'),
+('Dominican Republic'),
+('Ecuador'),
+('Egypt'),
+('El Salvador'),
+('Equatorial Guinea'),
+('Eritrea'),
+('Estonia'),
+('Eswatini'),
+('Ethiopia'),
+('Fiji'),
+('Finland'),
+('France'),
+('Gabon'),
+('Gambia'),
+('Georgia'),
+('Germany'),
+('Ghana'),
+('Greece'),
+('Grenada'),
+('Guatemala'),
+('Guinea'),
+('Guinea-Bissau'),
+('Guyana'),
+('Haiti'),
+('Honduras'),
+('Hungary'),
+('Iceland'),
+('India'),
+('Indonesia'),
+('Iran (Islamic Republic of)'),
+('Iraq'),
+('Ireland'),
+('Israel'),
+('Italy'),
+('Jamaica'),
+('Japan'),
+('Jordan'),
+('Kazakhstan'),
+('Kenya'),
+('Kiribati'),
+('Kuwait'),
+('Kyrgyzstan'),
+('Lao People\'s Democratic Republic'),
+('Latvia'),
+('Lebanon'),
+('Lesotho'),
+('Liberia'),
+('Libya'),
+('Lithuania'),
+('Luxembourg'),
+('Madagascar'),
+('Malawi'),
+('Malaysia'),
+('Maldives'),
+('Mali'),
+('Malta'),
+('Marshall Islands'),
+('Mauritania'),
+('Mauritius'),
+('Mexico'),
+('Micronesia (Federated States of)'),
+('Monaco'),
+('Mongolia'),
+('Montenegro'),
+('Morocco'),
+('Mozambique'),
+('Myanmar'),
+('Namibia'),
+('Nauru'),
+('Nepal'),
+('Netherlands'),
+('New Zealand'),
+('Nicaragua'),
+('Niger'),
+('Nigeria'),
+('Niue'),
+('North Macedonia'),
+('Norway'),
+('Oman'),
+('Pakistan'),
+('Palau'),
+('Panama'),
+('Papua New Guinea'),
+('Paraguay'),
+('Peru'),
+('Philippines'),
+('Poland'),
+('Portugal'),
+('Qatar'),
+('Republic of Korea'),
+('Republic of Moldova'),
+('Romania'),
+('Russian Federation'),
+('Rwanda'),
+('Saint Kitts and Nevis'),
+('Saint Lucia'),
+('Saint Vincent and the Grenadines'),
+('Samoa'),
+('San Marino'),
+('Sao Tome and Principe'),
+('Saudi Arabia'),
+('Senegal'),
+('Serbia'),
+('Seychelles'),
+('Sierra Leone'),
+('Singapore'),
+('Slovakia'),
+('Slovenia'),
+('Solomon Islands'),
+('Somalia'),
+('South Africa'),
+('South Sudan'),
+('Spain'),
+('Sri Lanka'),
+('Sudan'),
+('Suriname'),
+('Sweden'),
+('Switzerland'),
+('Syrian Arab Republic'),
+('Tajikistan'),
+('Thailand'),
+('Timor-Leste'),
+('Togo'),
+('Tonga'),
+('Trinidad and Tobago'),
+('Tunisia'),
+('Türkiye'),
+('Turkmenistan'),
+('Tuvalu'),
+('Uganda'),
+('Ukraine'),
+('United Arab Emirates'),
+('United Kingdom of Great Britain and Northern Ireland'),
+('United Republic of Tanzania'),
+('United States of America'),
+('Uruguay'),
+('Uzbekistan'),
+('Vanuatu'),
+('Venezuela (Bolivarian Republic of)'),
+('Viet Nam'),
+('Yemen'),
+('Zambia'),
+('Zimbabwe');
 
 -- --------------------------------------------------------
 
@@ -43,7 +253,60 @@ INSERT INTO `department` (`DepartID`, `EmployeeID`, `DepartmentName`) VALUES
 (3, 3, ''),
 (4, 4, ''),
 (5, 5, ''),
-(6, 6, '');
+(6, 6, ''),
+(7, 7, 'Camarines Sur'),
+(8, 8, 'Masbate City'),
+(9, 10, 'Masbate City'),
+(10, 22, 'Ligao City'),
+(11, 23, 'Masbate Province'),
+(12, 24, 'Legazpi City');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `departments`
+--
+
+CREATE TABLE `departments` (
+  `officeID` int(11) NOT NULL,
+  `officeCode` text NOT NULL,
+  `officeName` text NOT NULL,
+  `section_unit` text NOT NULL,
+  `departmentHead` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `departments`
+--
+
+INSERT INTO `departments` (`officeID`, `officeCode`, `officeName`, `section_unit`, `departmentHead`) VALUES
+(0, 'AD-AMS', 'Administrative Division', 'Asset Management Section', '4217547'),
+(0, 'AD-GSU', 'Administrative Division', 'General Services Unit', '4821305'),
+(0, 'AD-PSU', 'Administrative Division', 'Payroll Services Unit', '4217547'),
+(0, 'AD-RECORDS', 'Administrative Division', 'Records Section', '4821344'),
+(0, 'AD-PERSONNEL', 'Administrative Division', 'Personnel Section', '4821307'),
+(0, 'AD-CASH', 'Administrative Division', 'Cash Section', '4821330'),
+(0, 'AD', 'Administrative Division', '', '4821278'),
+(0, 'CLMD-LRMS', 'Curriculum and Learning Management Division', 'Learning Resource Management Section', '4821265'),
+(0, 'CLMD', 'Curriculum and Learning Management Division', '', '4821265'),
+(0, 'ESSD-HN', 'Education Support Services Division', 'Health and Nutrition', '4821259'),
+(0, 'ESSD-PP', 'Education Support Services Division', 'Programs and Projects', '4821259'),
+(0, 'ESSD-FAC', 'Education Support Services Division', 'Facilities', '4821259'),
+(0, 'ESSD', 'Education Support Services Division', '', '4821259'),
+(0, 'FTAD', 'Field Technical Assistance Division', '', '4821278'),
+(0, 'FD-BUDGET', 'Finance Division', 'Budget Section', '4821345'),
+(0, 'FD-ACCOUNTING', 'Finance Division', 'Accounting Section', '4821335'),
+(0, 'FD', 'Finance Division', '', '4821346'),
+(0, 'HRDD', 'Human Resource Development Division', '', '4821290'),
+(0, 'HRDD-NEAP', 'Human Resource Development Division', 'NEAP', '4821290'),
+(0, 'ARD', 'Office of the Assistant Regional Director', '', '5007850'),
+(0, 'ORD-PROCUREMENT', 'Office of the Regional Director', 'Procurement Unit', '5812149'),
+(0, 'ORD-ICT', 'Office of the Regional Director', 'Information and Communications Technology Unit', '4821247'),
+(0, 'ORD-PAU', 'Office of the Regional Director', 'Public Affairs Unit', '6313713'),
+(0, 'ORD-LEGAL', 'Office of the Regional Director', 'Legal Unit', '4819118'),
+(0, 'ORD', 'Office of the Regional Director', '', '4510336'),
+(0, 'PPRD', 'Policy Planning and Research Division', '', '4821294'),
+(0, 'QAD', 'Quality Assurance Division', '', '4821284');
 
 -- --------------------------------------------------------
 
@@ -70,7 +333,13 @@ INSERT INTO `employee` (`EmployeeID`, `LastName`, `FirstName`, `MiddleName`, `Ge
 (3, 'wqeqwe', 'eqwe', 'eqwweqw', 'male', '2011-10-12'),
 (4, 'wqqe', 'ewqe', 'ewqe', 'male', '2008-02-05'),
 (5, 'wqeqw', 'qeqe', 'q', 'male', '2010-02-02'),
-(6, 'afasd', 'qwe', 'q', 'male', '2015-06-16');
+(6, 'afasd', 'qwe', 'q', 'male', '2015-06-16'),
+(7, 'asd', 'asd', 'asd', 'male', '2026-04-09'),
+(8, 'admin', '', '', 'male', '2014-11-06'),
+(10, 'SDO', '', '', 'male', '2010-02-11'),
+(22, 'jhix', 'ab', 'a', 'male', '2013-06-13'),
+(23, 'yo', 'toni', 'q', 'male', '2007-06-21'),
+(24, 'user', 'yuy', 'fdfd', 'female', '1995-02-14');
 
 -- --------------------------------------------------------
 
@@ -96,7 +365,14 @@ INSERT INTO `files` (`FileID`, `EmployeeID`, `FileName`, `FilePath`, `FileType`)
 (3, 1, 'sssss.pdf', 'uploads/1772366732_sssss.pdf', 'application/pdf'),
 (4, 1, 'sssss.pdf', 'uploads/1772366963_sssss.pdf', 'application/pdf'),
 (5, 1, 'sssss.pdf', 'uploads/1772367501_sssss.pdf', 'application/pdf'),
-(6, 1, 'sssss.pdf', 'uploads/1772369946_sssss.pdf', 'application/pdf');
+(6, 1, 'sssss.pdf', 'uploads/1772369946_sssss.pdf', 'application/pdf'),
+(7, 22, 'sssss.pdf', 'uploads/1775609676_sssss.pdf', 'application/pdf'),
+(8, 22, 'sssss.pdf', 'uploads/1775609992_sssss.pdf', 'application/pdf'),
+(9, 22, 'sssss.pdf', 'uploads/1775609992_sssss.pdf', 'application/pdf'),
+(10, 22, 'sssss.pdf', 'uploads/1775610170_sssss.pdf', 'application/pdf'),
+(11, 22, 'sssss.pdf', 'uploads/1775613952_sssss.pdf', 'application/pdf'),
+(12, 24, 'MANJARES-OJT-WEEKLY-REPORT-6.pdf', 'uploads/1775638101_MANJARES_OJT_WEEKLY_REPORT_6.pdf', 'application/pdf'),
+(13, 24, 'MANJARES-OJT-WEEKLY-REPORT-6.pdf', 'uploads/1775639228_MANJARES_OJT_WEEKLY_REPORT_6.pdf', 'application/pdf');
 
 -- --------------------------------------------------------
 
@@ -7828,6 +8104,279 @@ INSERT INTO `list_of_schools` (`Region`, `Division`, `District`, `beis_school_id
 -- --------------------------------------------------------
 
 --
+-- Table structure for table `position`
+--
+
+CREATE TABLE `position` (
+  `positionID` int(11) NOT NULL,
+  `positionTitle` text NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci;
+
+--
+-- Dumping data for table `position`
+--
+
+INSERT INTO `position` (`positionID`, `positionTitle`) VALUES
+(1, 'Accountant I'),
+(2, 'Accountant II'),
+(3, 'Accountant III'),
+(4, 'Accountant IV'),
+(5, 'Accounting  Analyst'),
+(6, 'Accounting Clerk II'),
+(7, 'Administrative  Assistant VI'),
+(8, 'Administrative Aide I'),
+(9, 'Administrative Aide II'),
+(10, 'Administrative Aide III'),
+(11, 'Administrative Aide IV'),
+(12, 'Administrative Aide V'),
+(13, 'Administrative Aide VI'),
+(14, 'Administrative Assistant I'),
+(15, 'Administrative Assistant II'),
+(16, 'Administrative assistant III'),
+(17, 'Administrative Assistant V'),
+(18, 'Administrative Officer I'),
+(19, 'Administrative Officer II'),
+(20, 'Administrative Officer III'),
+(21, 'Administrative Officer IV'),
+(22, 'Administrative Officer V'),
+(23, 'Agriculturist I'),
+(24, 'Agriculturist II'),
+(25, 'Aquacultural Technician II'),
+(26, 'Aquaculturist I'),
+(27, 'Architect II'),
+(28, 'Architect III'),
+(29, 'Artist-Illustrator II'),
+(30, 'Assistant Regional Director'),
+(31, 'Assistant Schools Division Superintendent'),
+(32, 'Assistant School Principal 1'),
+(33, 'Assistant School Principal II'),
+(34, 'Assistant School Principal III'),
+(35, 'Assistant Secretary'),
+(36, 'Assistant Special School Principal'),
+(37, 'Assistant Teacher\'s Camp Superintendent'),
+(38, 'Attorney  V'),
+(39, 'Attorney I'),
+(40, 'Attorney II'),
+(41, 'Attorney III'),
+(42, 'Attorney IV'),
+(43, 'Bookkeeper'),
+(44, 'Budget Officer I'),
+(45, 'Bureau Director III'),
+(46, 'Bureau Director IV'),
+(47, 'Cashier I'),
+(48, 'Cashier II'),
+(49, 'Chief Accountant '),
+(50, 'Chief Administrative Officer'),
+(51, 'Chief Education Supervisor'),
+(52, 'Chief Education Supervisor'),
+(53, 'Chief Health Program Officer'),
+(54, 'Cinematographer I'),
+(55, 'Clerk II'),
+(56, 'Clerk II'),
+(57, 'Clerk III'),
+(58, 'College Librarian I'),
+(59, 'College Librarian II'),
+(60, 'Communications Equipment Operator I'),
+(61, 'Communications Equipment Operator II'),
+(62, 'Communications Equipment Operator III'),
+(63, 'Communications Equipment Operator IV'),
+(64, 'Computer File Librarian II'),
+(65, 'Computer File Librarian II'),
+(66, 'Computer Maintenance Technologist I'),
+(67, 'Computer Maintenance Technologist III'),
+(68, 'Computer Programmer II'),
+(69, 'Computer Programmer III'),
+(70, 'Construction and Maintenance Man'),
+(71, 'Cook I'),
+(72, 'Copy Reader'),
+(73, 'Coxswain'),
+(74, 'Crafts Education Demonstrator I'),
+(75, 'Crafts Education Demonstrator II'),
+(76, 'Creative Arts Specialist I'),
+(77, 'Creative Arts Specialist II'),
+(78, 'Dental Aide'),
+(79, 'Dentist I'),
+(80, 'Dentist II'),
+(81, 'Dentist III'),
+(82, 'Department Legislative Liason Specialist'),
+(83, 'Disbursing Officer I'),
+(84, 'Disbursing Officer II'),
+(85, 'Dormitory Manager I'),
+(86, 'Dormitory Manager II'),
+(87, 'Draftsman I'),
+(88, 'Draftsman II'),
+(89, 'Driver I'),
+(90, 'Education Program Specialist I'),
+(91, 'Education Program Specialist II'),
+(92, 'Education Program Supervisor'),
+(93, 'Education Research Assistant II'),
+(94, 'Electronics and Communications Equipment Technician I'),
+(95, 'Engineer II'),
+(96, 'Engineer III'),
+(97, 'Engineer IV'),
+(98, 'Engineer V'),
+(99, 'Farm Worker I'),
+(100, 'Fiscal Clerk I'),
+(101, 'Fiscal Examiner I'),
+(102, 'Fisherman'),
+(103, 'Guesthouse Caretaker'),
+(104, 'Guidance Coordinator 1'),
+(105, 'Guidance Coordinator II'),
+(106, 'Guidance Coordinator III'),
+(107, 'Guidance Counselor I'),
+(108, 'Guidance Counselor II'),
+(109, 'Guidance Counselor III'),
+(110, 'Guidance Services Specialist I'),
+(111, 'Guidance Services Specialist II'),
+(112, 'Handicraft Worker I'),
+(113, 'Handicraft Worker II'),
+(114, 'Head Teacher I'),
+(115, 'Head Teacher II'),
+(116, 'Head Teacher III'),
+(117, 'Head Teacher IV'),
+(118, 'Head Teacher V'),
+(119, 'Head Teacher VI'),
+(120, 'Health Education and Promotion Officer II'),
+(121, 'Health Education and Promotion Officer III'),
+(122, 'Heavy Equipment Operator I'),
+(123, 'Houseparent I'),
+(124, 'Human Resource Management  Officer II'),
+(125, 'Human Resource Management Officer I'),
+(126, 'Information Systems Analyst II'),
+(127, 'Information Systems Analyst III'),
+(128, 'Information Systems Researcher III'),
+(129, 'Information Technology Officer'),
+(130, 'Information Technology Officer I'),
+(131, 'Information Technology Officer II'),
+(132, 'Internal Auditing Assistant '),
+(133, 'Internal Auditor I'),
+(134, 'Internal Auditor II'),
+(135, 'Internal Auditor III'),
+(136, 'Internal Auditor IV'),
+(137, 'Internal Auditor V'),
+(138, 'Laboratory Technician I'),
+(139, 'Legal Aide '),
+(140, 'Legal Assistant I'),
+(141, 'Legal Assistant II'),
+(142, 'Librarian I'),
+(143, 'Librarian II'),
+(144, 'Librarian III'),
+(145, 'Light Equipment Operator '),
+(146, 'Lineman I'),
+(147, 'Marine Engineman I'),
+(148, 'Master Fisherman '),
+(149, 'Master Teacher I'),
+(150, 'Master Teacher II'),
+(151, 'Master Teacher III'),
+(152, 'Master Teacher IV'),
+(153, 'Mechanic I'),
+(154, 'Mechanic II'),
+(155, 'Mechanical Plant Operator  II'),
+(156, 'Mechanical Plant Operator I'),
+(157, 'Medical Officer II'),
+(158, 'Medical Officer III'),
+(159, 'Medical Officer IV'),
+(160, 'Metal Worker I'),
+(161, 'Nurse I'),
+(162, 'Nurse II'),
+(163, 'Nurse Maid I'),
+(164, 'Nursing Attendant I'),
+(165, 'Nutritionist-Dietitian I'),
+(166, 'Nutritionist-Dietitian II'),
+(167, 'Nutritionist-Dietitian III'),
+(168, 'Photoengraver II'),
+(169, 'Planning Officer I'),
+(170, 'Planning Officer II'),
+(171, 'Planning Officer III'),
+(172, 'Planning Officer IV'),
+(173, 'Planning Officer V'),
+(174, 'Printing Foreman'),
+(175, 'Project Development Assistant '),
+(176, 'Project Development Officer I'),
+(177, 'Project Development Officer II'),
+(178, 'Project Development Officer III'),
+(179, 'Project Development Officer IV'),
+(180, 'Project Development Officer V'),
+(181, 'Project Evaluation Officer IV'),
+(182, 'Proofreader II'),
+(183, 'Public Schools District Supervisor'),
+(184, 'Publication Production Supervisor '),
+(185, 'Pyschologist I'),
+(186, 'Records Officer II'),
+(187, 'Regional Director'),
+(188, 'Registrar I'),
+(189, 'Registrar II'),
+(190, 'Reproduction Machine Operator I'),
+(191, 'School Farm Demonstrator'),
+(192, 'School Farming Coordinator I'),
+(193, 'School Farming Coordinator II'),
+(194, 'School Farming Coordinator III'),
+(195, 'School Librarian I'),
+(196, 'School Librarian II'),
+(197, 'School Librarian III'),
+(198, 'School Principal I'),
+(199, 'School Principal II'),
+(200, 'School Principal III'),
+(201, 'School Principal IV'),
+(202, 'Schools Division Superintendent'),
+(203, 'Science Research Assistant '),
+(204, 'Science Research Specialist II'),
+(205, 'Science Research Technician I'),
+(206, 'Science Research Technician II'),
+(207, 'Science Research Technician III'),
+(208, 'Science Research Technician IV'),
+(209, 'Secretary'),
+(210, 'Security Guard I'),
+(211, 'Security Guard II'),
+(212, 'Security Guard III'),
+(213, 'Security Officer II'),
+(214, 'Security Officer IV'),
+(215, 'Senior Administrative Assistant I'),
+(216, 'Senior Administrative Assistant II'),
+(217, 'Senior Administrative Assistant III'),
+(218, 'Senior Administrative Assistant V'),
+(219, 'Senior Bookkeeper'),
+(220, 'Senior Education Program Specialist'),
+(221, 'Senior Science Research Specialist'),
+(222, 'Social Welfare Officer I'),
+(223, 'Special Investigator III'),
+(224, 'Special Invetigator II'),
+(225, 'Special School Principal I'),
+(226, 'Special School Principal II'),
+(227, 'Statistician Aide'),
+(228, 'Statistician I'),
+(229, 'Statistician II'),
+(230, 'Statistician III'),
+(231, 'Supervising Administrative Officer'),
+(232, 'Supervising Education Program Specialist'),
+(233, 'Supervising Health Program Officer'),
+(234, 'Supply Officer I'),
+(235, 'Supply Officer II'),
+(236, 'Teacher Credentials Evaluator I'),
+(237, 'Teacher Credentials Evaluator  II'),
+(238, 'Teacher I'),
+(239, 'Teacher II'),
+(240, 'Teacher III'),
+(241, 'Teacher\'s Camp Superintendent'),
+(242, 'Teaching-Aids Specialist'),
+(243, 'Telegram Carrier'),
+(244, 'Typesetter II'),
+(245, 'Undersecretary'),
+(246, 'Utility Foreman'),
+(247, 'Utility Worker I'),
+(248, 'Vocational Instruction Supervisor I'),
+(249, 'Vocational Instruction Supervisor II'),
+(250, 'Vocational Instruction Supervisor III'),
+(251, 'Vocational Placement Coordinator I'),
+(252, 'Vocational School Administrator I'),
+(253, 'Vocational School Administrator II'),
+(254, 'Warehouseman III'),
+(255, 'Watchman I'),
+(256, 'Watchman II');
+
+-- --------------------------------------------------------
+
+--
 -- Table structure for table `positions`
 --
 
@@ -7847,7 +8396,13 @@ INSERT INTO `positions` (`PositionID`, `DepartID`, `PositionName`) VALUES
 (3, 3, ''),
 (4, 4, ''),
 (5, 5, ''),
-(6, 6, '');
+(6, 6, ''),
+(7, 7, ''),
+(8, 8, ''),
+(9, 9, ''),
+(10, 10, ''),
+(11, 11, ''),
+(12, 12, 'Accountant III');
 
 -- --------------------------------------------------------
 
@@ -7909,7 +8464,17 @@ CREATE TABLE `travelrequest` (
 
 INSERT INTO `travelrequest` (`RequestID`, `EmployeeID`, `Destination`, `Purpose`, `Remarks`, `StartDate`, `EndDate`, `Status`, `RequestDate`) VALUES
 (1, 5, 'sada', 'asda', 'a', '2026-03-30', '2026-03-31', 'Approved', '2026-03-30 06:51:05'),
-(2, 6, 'japan', 'vacation', NULL, '2026-03-31', '2026-04-09', 'RO Evaluation', '2026-03-31 06:10:21');
+(2, 6, 'japan', 'vacation', NULL, '2026-03-31', '2026-04-09', 'RO Evaluation', '2026-03-31 06:10:21'),
+(3, 7, 'werre', 'tr', NULL, '2026-04-06', '2026-04-10', 'SDO Review', '2026-04-06 01:23:20'),
+(4, 22, 'Afghanistan', 'we', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 00:38:36'),
+(5, 22, 'Aruba', 'e', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 00:51:40'),
+(6, 22, 'Argentina', 'qwe', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 00:53:10'),
+(7, 22, 'Antigua and Barbuda', 'qwer', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 00:54:36'),
+(8, 22, 'Djibouti', 'qe', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 00:59:52'),
+(9, 22, 'Guadeloupe', 'qewq', NULL, '2026-04-08', '2026-04-10', 'Rejected', '2026-04-08 01:02:50'),
+(10, 22, 'Turkey', 'gj', NULL, '2026-04-08', '2026-04-11', 'For Approval', '2026-04-08 02:05:52'),
+(11, 24, 'Australia', 'vacation ', NULL, '2026-04-09', '2026-04-17', 'Rejected', '2026-04-08 08:48:21'),
+(12, 24, 'Algeria', 'jjhhjgj', 'gfg', '2026-04-16', '2026-04-23', 'Approved', '2026-04-08 09:07:08');
 
 -- --------------------------------------------------------
 
@@ -7930,12 +8495,17 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`UserID`, `EmployeeID`, `Email`, `Password`, `Role`) VALUES
-(2, 1, 'user@gmail.com', '$2y$10$gmvTx7dRylT.dSM0NEJbku.tFbn6yDCG/9H2OYyDESXJfMeaKNoqS', 'user'),
 (3, 2, 'sdo@gmail.com', '$2y$10$PCK4drRqi7nesmQe.Ou1X.VtCDhEUpwR684wd594iGn6lWu3/qlGu', 'sdo'),
 (4, 3, 'ro@gmail.com', '$2y$10$Fd5B.M4jKz654WFGbUXPv.Pn6rS9xcEDRo8NdLmh7q9lxxlxRzJIm', 'ro'),
 (5, 4, 'admin@gmail.com', '$2y$10$oS/5oG7WFmpEevV5ldtUSebp3b.V2ZMvUf.ZzGHg15f15pS9mrppm', 'admin'),
 (6, 5, 'adm@gmail.com', '$2y$10$a30wXy0CReMB5KRWXnVce.xNtoHmJDVRgoM8FrZ0mQ/Q8bmUMJmkG', 'user'),
-(7, 6, 'asq@gmail.com', '$2y$10$WORo49HwHJehQVTwqlL2z.aIHs1RA/RgFban3pKsDHX.F0Y6LKZZC', 'user');
+(7, 6, 'asq@gmail.com', '$2y$10$WORo49HwHJehQVTwqlL2z.aIHs1RA/RgFban3pKsDHX.F0Y6LKZZC', 'user'),
+(8, 7, 'asd@gmail.com', '$2y$10$MI5I5OUE80hnzmbxFxqONevqhaC3UtCbQ.2jBZqHOcL67Z4UVnA2a', 'user'),
+(9, 8, 'asda@gmail.com', '$2y$10$bK7pzS/W6xIDnKMBpQwwQuTZqHbBiEDJpLVGVXf0Z1OvdN8fgD14i', 'admin'),
+(10, 10, 'sada@gmail.com', '$2y$10$WWRl1JtkrnFtIOpCiq.zBedV2bY0Dw3XJO9pF2g/30AyawjD5CWRa', 'sdo'),
+(11, 22, 'jhix@gmail.com', '$2y$10$tIbrOGaA/JKEGykt45cQm.kprc1vFY.BmxQOsjsDQ0Y0kQMT9E54K', 'user'),
+(12, 23, 'toni@gmail.com', '$2y$10$OWJjvo67OiI3qL0jOIQs/.oQ8o/j0SYg3brF222qWYWg0H.HnBNXq', 'user'),
+(13, 24, 'user12@gmail.com', '$2y$10$RlV9glyU3H/MilDI/QZF9uMVCQCVSrhsXyZmpAquwuP4zklujVXbK', 'user');
 
 --
 -- Indexes for dumped tables
@@ -7997,25 +8567,25 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `department`
 --
 ALTER TABLE `department`
-  MODIFY `DepartID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `DepartID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `employee`
 --
 ALTER TABLE `employee`
-  MODIFY `EmployeeID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `EmployeeID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=25;
 
 --
 -- AUTO_INCREMENT for table `files`
 --
 ALTER TABLE `files`
-  MODIFY `FileID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `FileID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT for table `positions`
 --
 ALTER TABLE `positions`
-  MODIFY `PositionID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `PositionID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `tbl_sdos`
@@ -8027,13 +8597,13 @@ ALTER TABLE `tbl_sdos`
 -- AUTO_INCREMENT for table `travelrequest`
 --
 ALTER TABLE `travelrequest`
-  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `RequestID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `UserID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `UserID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- Constraints for dumped tables

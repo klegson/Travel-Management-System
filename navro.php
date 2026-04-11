@@ -266,6 +266,9 @@ $initials = substr($initials, 0, 2);
         <a href="rodashboard.php" class="menu-item">
             <i class="fa-solid fa-house"></i> Dashboard
         </a>
+        <a href="application.php" class="menu-item">
+            <i class="fa-solid fa-users"></i> Application Lists
+        </a>
     </nav>
 </div>
 

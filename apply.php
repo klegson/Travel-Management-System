@@ -3,6 +3,28 @@ ob_start();
 session_start();
 include 'db.php';
 
+// --- NEW: Fetch Country List Logic ---
+if (!isset($_SESSION['countries'])) {
+    $apiUrl = "https://restcountries.com/v3.1/all?fields=name";
+    $ch = curl_init();
+    curl_setopt($ch, CURLOPT_URL, $apiUrl);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+    curl_setopt($ch, CURLOPT_TIMEOUT, 5);
+    $response = curl_exec($ch);
+    curl_close($ch);
+
+    if ($response) {
+        $data = json_decode($response, true);
+        $countryList = array_map(fn($c) => $c['name']['common'], $data);
+        sort($countryList);
+        $_SESSION['countries'] = $countryList;
+    } else {
+        $_SESSION['countries'] = ["Philippines", "Singapore", "Japan", "USA"]; // Fallback
+    }
+}
+$countries = $_SESSION['countries'];
+// -------------------------------------
+
 // 1. Fetch User and Employee Data
 $email = $_SESSION['email'] ?? ''; 
 $sql = "SELECT e.EmployeeID, e.FirstName, e.LastName, e.MiddleName 
@@ -38,7 +60,7 @@ $check_stmt->close();
 if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
     $destination = $_POST['destination'];
     $purpose = $_POST['purpose'];
-    $purpose_summary = $purpose; // Store for the success modal
+    $purpose_summary = $purpose; 
     
     $travel_dates = $_POST['travel_range']; 
     $date_parts = explode(" to ", $travel_dates);
@@ -52,7 +74,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
     if ($i_stmt->execute()) {
         $lastRequestID = $conn->insert_id;
         $is_success = true; 
-        $app_no = "PM-ADP-" . str_pad($lastRequestID, 4, "0", STR_PAD_LEFT);
+        $app_no = "TR-ADP-" . str_pad($lastRequestID, 4, "0", STR_PAD_LEFT);
 
         if (!empty($_FILES)) {
             $uploadDir = "uploads/"; 
@@ -67,9 +89,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
                     $targetPath = $uploadDir . $fileName;
 
                     if (move_uploaded_file($fileData['tmp_name'], $targetPath)) {
-                        $file_sql = "INSERT INTO Files (EmployeeID, RequestID, FileName, FilePath, FileType) VALUES (?, ?, ?, ?, ?)";
+                        $file_sql = "INSERT INTO Files (EmployeeID, FileName, FilePath, FileType) VALUES ( ?, ?, ?, ?)";
                         $f_stmt = $conn->prepare($file_sql);
-                        $f_stmt->bind_param("iisss", $empID, $lastRequestID, $originalName, $targetPath, $fileType);
+                        $f_stmt->bind_param("isss", $empID, $originalName, $targetPath, $fileType);
                         $f_stmt->execute();
                         $f_stmt->close();
                     }
@@ -185,6 +207,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
             font-size: 1rem;
             transition: 0.3s;
             box-sizing: border-box;
+            background-color: white;
         }
 
         .input-control:focus {
@@ -459,8 +482,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
                         </div>
                         <div class="form-group">
                             <label>DESTINATION</label>
-                            <input type="text" name="destination" class="input-control" placeholder="City/Venue"
-                                required <?php echo $has_active_travel ? 'disabled' : '' ; ?>>
+                            <select name="destination" class="input-control" required <?php echo $has_active_travel ? 'disabled' : '' ; ?>>
+                                <option value="" disabled selected>Select Country/Destination</option>
+                                <?php foreach ($countries as $country): ?>
+                                    <option value="<?php echo htmlspecialchars($country); ?>">
+                                        <?php echo htmlspecialchars($country); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
                         </div>
                     </div>
                     <div class="form-group full-col">
@@ -561,7 +590,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && !$has_active_travel) {
 
             <div class="modal-footer-btns">
                 <a href="dashboard.php" class="btn-outline">Back to Dashboard</a>
-                <a href="view_request.php" class="btn-outline btn-gray">View More</a>
+                <a href="view_request.php" class="btn-outline btn-gray">View</a>
             </div>
         </div>
     </div>
@@ -626,5 +655,4 @@ $page_content = ob_get_clean();
 include 'nav.php'; 
 ?>
 </body>
-
 </html>
